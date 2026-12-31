@@ -1,0 +1,91 @@
+# Atlas Anticheat — by KingBrezz
+# Converted from GrimAC + Vulcan premium config structure.
+settings:
+  server-name: Atlas
+  toggle-alerts-on-join: true
+  join-check-wait-ticks: 60
+  min-ticks-existed: 5
+  max-velocity-ticks: 60
+  flight-cooldown: 80
+  punishment-delay: 0
+  enable-api: false
+  bstats: true
+  dont-setback-lower-positions: false
+  reset-item-usage-on-slot-change: true
+  reset-item-usage-on-attack: true
+alerts:
+  print-to-console: true
+  proxy: {send: false, receive: false}
+verbose:
+  print-to-console: false
+client-brand:
+  enabled: true
+  ignored-clients: ["^vanilla$", "^lunarclient:v\\d+\\.\\d+\\.\\d+-\\d{4}$", "^labymod$"]
+  blocked-clients: []
+connection:
+  max-transaction-time: 60
+  packet-spam-threshold: 300
+simulation:
+  setback-decay-multiplier: 0.999
+timer:
+  drift: 120
+reach:
+  threshold: 0.03
+  block-impossible-hits: true
+autoclicker:
+  max-cps: 16
+history:
+  enabled: true
+  entries-per-page: 15
+  database: {type: H2, host: localhost, port: 3306, database: atlas, username: root, password: ""}
+commands:
+  ban:
+    commands: ["tempban %player% Unfair Advantage 5d -s"]
+checks:
+  combat:
+    reach: {enabled: true, punishable: true, max-violations: 70, alert-interval: 2, dont-alert-until: 2, maximum-ping: 1500, minimum-tps: 17.0, discord-alert-interval: 5, buffer: {max: 3, multiple: 0.5, decay: 0.25}, punishment-commands: ["kick %player% &cCheats detection. &8[&cReach&8]"]}
+    hitbox: {enabled: true, punishable: true, max-violations: 30, alert-interval: 4, dont-alert-until: 4, buffer: {max: 4, multiple: 0.5, decay: 0.25}, punishment-commands: ["kick %player% &cCheats detection. &8[&cHitbox&8]"]}
+    killaura:
+      a: {enabled: true, punishable: true, max-violations: 10, alert-interval: 1, dont-alert-until: 2, buffer: {max: 3, multiple: 0.75, decay: 0.4}, punishment-commands: ["kick %player% &cCheats detection. &8[&cKillaura&8]"]}
+      b: {enabled: true, punishable: true, max-violations: 10, alert-interval: 1, dont-alert-until: 2, buffer: {max: 3, multiple: 0.75, decay: 0.4}}
+      c: {enabled: true, punishable: true, max-violations: 12, alert-interval: 1, dont-alert-until: 2, buffer: {max: 4, multiple: 0.5, decay: 0.65}}
+      d: {enabled: true, punishable: true, max-violations: 12, alert-interval: 1, dont-alert-until: 2, buffer: {max: 4, multiple: 0.5, decay: 0.65}}
+      e: {enabled: true, punishable: false, max-violations: 12, alert-interval: 2, dont-alert-until: 3, buffer: {max: 5, multiple: 0.5, decay: 0.4}}
+      f: {enabled: true, punishable: false, max-violations: 8, alert-interval: 2, dont-alert-until: 2, buffer: {max: 4, multiple: 0.5, decay: 0.4}}
+    aim:
+      a: {enabled: true, punishable: false, max-violations: 6, alert-interval: 1, dont-alert-until: 2, buffer: {max: 4, multiple: 0.75, decay: 0.4}}
+      b: {enabled: true, punishable: false, max-violations: 10, alert-interval: 1, dont-alert-until: 2, buffer: {max: 5, multiple: 0.75, decay: 0.85}}
+      c: {enabled: true, punishable: false, max-violations: 6, alert-interval: 1, dont-alert-until: 2, buffer: {max: 6, multiple: 0.5, decay: 0.65}}
+    autoclicker:
+      a: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+      b: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+  movement:
+    simulation: {enabled: true, punishable: true, setback: true, max-violations: 100, alert-interval: 10, dont-alert-until: 10, buffer: {max: 6, multiple: 0.9, decay: 0.1}, punishment-commands: ["kick %player% &bCheats detection. &8[&bSimulation&8]"]}
+    fly: {enabled: true, punishable: true, setback: true, max-violations: 60, alert-interval: 5, dont-alert-until: 5, buffer: {max: 8, multiple: 0.9, decay: 0.2}, punishment-commands: ["kick %player% &bCheats detection. &8[&bFly&8]"]}
+    speed: {enabled: true, punishable: true, setback: true, max-violations: 60, alert-interval: 5, dont-alert-until: 5, buffer: {max: 8, multiple: 0.9, decay: 0.2}}
+    step: {enabled: true, punishable: false, setback: true, max-violations: 30, alert-interval: 5, dont-alert-until: 3, buffer: {max: 4, multiple: 0.5, decay: 0.3}}
+    phase: {enabled: true, punishable: true, setback: true, max-violations: 20, alert-interval: 1, dont-alert-until: 1, buffer: {max: 2, multiple: 0.5, decay: 0.01}}
+    groundspoof: {enabled: true, punishable: true, max-violations: 150, alert-interval: 10, dont-alert-until: 10, buffer: {max: 5, multiple: 0.5, decay: 0.2}, punishment-commands: ["kick %player% &6Cheats detection. &8[&6GroundSpoof&8]"]}
+    nofall: {enabled: true, punishable: true, max-violations: 150, alert-interval: 15, dont-alert-until: 15, buffer: {max: 5, multiple: 0.5, decay: 0.2}, punishment-commands: ["kick %player% &6Cheats detection. &8[&6NoFall&8]"]}
+    jesus: {enabled: true, punishable: false, setback: true, max-violations: 40, alert-interval: 5, dont-alert-until: 5, buffer: {max: 6, multiple: 0.8, decay: 0.2}}
+    noslow: {enabled: true, punishable: true, setback: true, max-violations: 40, alert-interval: 2, dont-alert-until: 2, buffer: {max: 5, multiple: 0.75, decay: 0.05}, punishment-commands: ["kick %player% &6Cheats detection. &8[&6NoSlow&8]"]}
+    velocity: {enabled: true, punishable: true, max-violations: 50, alert-interval: 5, dont-alert-until: 5, buffer: {max: 4, multiple: 0.75, decay: 0.2}, punishment-commands: ["kick %player% &bCheats detection. &8[&bVelocity&8]"]}
+    timer: {enabled: true, punishable: true, max-violations: 50, alert-interval: 10, dont-alert-until: 10, buffer: {max: 5, multiple: 0.5, decay: 0.2}, punishment-commands: ["kick %player% &6Cheats detection. &8[&6Timer&8]"]}
+  player:
+    badpackets:
+      a: {enabled: true, punishable: true, max-violations: 100, alert-interval: 10, dont-alert-until: 10, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+      b: {enabled: true, punishable: true, max-violations: 10, alert-interval: 1, dont-alert-until: 1, buffer: {max: 1, multiple: 0.5, decay: 0.0}}
+      c: {enabled: true, punishable: true, max-violations: 100, alert-interval: 10, dont-alert-until: 10, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+      d: {enabled: false, punishable: false, max-violations: 100, alert-interval: 10, dont-alert-until: 10, buffer: {max: 5, multiple: 0.5, decay: 0.2}}
+    crash: {enabled: true, punishable: true, max-violations: 60, alert-interval: 10, dont-alert-until: 10, buffer: {max: 3, multiple: 0.5, decay: 0.2}, punishment-commands: ["kick %player% &cCheats detection. &8[&cCrashPackets&8]"]}
+    post: {enabled: true, punishable: true, max-violations: 50, alert-interval: 5, dont-alert-until: 5, buffer: {max: 5, multiple: 0.5, decay: 0.2}}
+    spam: {enabled: true, punishable: true, max-violations: 30, alert-interval: 5, dont-alert-until: 5, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+  world:
+    fastbreak: {enabled: true, punishable: true, max-violations: 30, alert-interval: 10, dont-alert-until: 10, buffer: {max: 5, multiple: 0.5, decay: 0.2}, punishment-commands: ["kick %player% &6Cheats detection. &8[&6FastBreak&8]"]}
+    fastplace: {enabled: true, punishable: false, max-violations: 30, alert-interval: 10, dont-alert-until: 10, buffer: {max: 5, multiple: 0.5, decay: 0.2}}
+    nuker: {enabled: true, punishable: true, max-violations: 30, alert-interval: 5, dont-alert-until: 5, buffer: {max: 3, multiple: 0.5, decay: 0.2}}
+    scaffold: {enabled: true, punishable: false, max-violations: 40, alert-interval: 5, dont-alert-until: 5, buffer: {max: 8, multiple: 0.8, decay: 0.3}}
+    airplace: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 5, multiple: 0.5, decay: 0.2}}
+    farplace: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 4, multiple: 0.5, decay: 0.2}}
+    rotationplace: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 6, multiple: 0.5, decay: 0.3}}
+    ghosthand: {enabled: true, punishable: false, max-violations: 20, alert-interval: 5, dont-alert-until: 5, buffer: {max: 4, multiple: 0.5, decay: 0.2}}

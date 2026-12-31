@@ -1,0 +1,24 @@
+enabled: false
+webhook: ""
+embed-title: "Atlas Anticheat Alert"
+embed-color: "#ff3838"
+cooldown-reset-ticks: 12000
+cooldown-max-webhooks: 80
+violation-content:
+  - "**Player**: %player%"
+  - "**Check**: %check%"
+  - "**Violations**: %violations%vl"
+  - "**Client Version**: %version% [brand: %brand%]"
+  - "**Ping**: %ping%ms"
+  - "**TPS**: %tps%"
+  - "**Server**: %server%"
+punishments:
+  enabled: false
+  webhook: ""
+  embed-title: "Atlas Punishment"
+  embed-color: "#ff0000"
+  violation-content:
+    - "**Player**: %player%"
+    - "**Check**: %check%"
+    - "**Violations**: %violations%vl"
+    - "**Server**: %server%"
