@@ -14,7 +14,7 @@ import dev.kingbrezz.atlas.packet.TickProcessor;
 import dev.kingbrezz.atlas.proxy.ProxyBridge;
 import dev.kingbrezz.atlas.scheduler.Scheduler;
 import com.github.retrooper.packetevents.PacketEvents;
-import io.github.retrooper.packetevents.SpigotPacketEventsBuilder;
+import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -47,7 +47,7 @@ public final class AtlasPlugin extends JavaPlugin {
         config = new ConfigManager(this);
         config.load();
         PacketEvents.setAPI(SpigotPacketEventsBuilder.build(this));
-        PacketEvents.getAPI().getSettings().checkForUpdates(false).reEncode(false);
+        PacketEvents.getAPI().getSettings().checkForUpdates(false);
         PacketEvents.getAPI().load();
     }
 
