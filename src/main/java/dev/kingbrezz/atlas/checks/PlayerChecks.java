@@ -1,20 +1,10 @@
 package dev.kingbrezz.atlas.checks;
-
-import dev.kingbrezz.atlas.AtlasPlugin;
+import dev.kingbrezz.atlas.Atlas;
 import dev.kingbrezz.atlas.check.Check;
-import dev.kingbrezz.atlas.check.CheckManager;
-
 public final class PlayerChecks {
-    public static void register(AtlasPlugin plugin, CheckManager m) {
-        m.add(new Simple(plugin, "BadPacketsA", "player", "badpackets.a", "Impossible pitch (>90°)."));
-        m.add(new Simple(plugin, "BadPacketsB", "player", "badpackets.b", "NaN / infinite / out-of-world coordinates (crash packets)."));
-        m.add(new Simple(plugin, "BadPacketsC", "player", "badpackets.c", "Invalid held item slot."));
-        m.add(new Simple(plugin, "BadPacketsD", "player", "badpackets.d", "Duplicate movement packet flood."));
-        m.add(new Simple(plugin, "Crash", "player", "crash", "Malformed packet patterns intended to crash the server."));
-        m.add(new Simple(plugin, "Post", "player", "post", "Rotation sent after the attack it should precede (packet order)."));
-        m.add(new Simple(plugin, "Spam", "player", "spam", "Packet rate above the server-safe threshold."));
+    public static void register(Atlas p,Check.Registry r){
+        String[][] d={{"Scaffold","scaffold/tower"},{"Tower","tower"},{"FastPlace","place interval"},{"FastBreak","break time"},{"FastUse","use interval"},{"GhostHand","through-wall interact"},{"AirPlace","no-support place"},{"Inventory","inventory actions"},{"BadPackets","invalid packets"},{"Invalid","invalid state"},{"Baritone","pathing bot"}};
+        for(String[] x:d)r.add(new Simple(p,x[0],"player",x[1]));
     }
-    public static final class Simple extends Check {
-        public Simple(AtlasPlugin p, String n, String cat, String key, String desc) { super(p, n, cat, key, desc); }
-    }
+    public static final class Simple extends Check{public Simple(Atlas p,String n,String c,String d){super(p,n,c,d);}}
 }

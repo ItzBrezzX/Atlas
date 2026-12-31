@@ -1,9 +1,0 @@
-target/
-*.class
-*.log
-*.db
-*.mv.db
-*.trace.db
-.idea/
-.vscode/
-.DS_Store

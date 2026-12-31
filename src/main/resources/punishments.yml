@@ -1,62 +1,14 @@
-# Threshold:Interval action — [alert], [webhook], [proxy] tokens supported.
 Punishments:
-  Simulation:
-    remove-violations-after: 140
-    checks: ["Simulation", "Fly", "Speed", "Step", "Phase"]
-    commands: ["100:10 [alert]", "50:10 [webhook]", "400:0 kick %player% &bCheats detection. &8[&bSimulation&8]"]
-  Knockback:
-    remove-violations-after: 500
-    checks: ["Velocity"]
-    commands: ["5:3 [alert]", "5:3 [webhook]", "50:0 kick %player% &bCheats detection. &8[&bVelocity&8]"]
-  Post:
-    remove-violations-after: 300
-    checks: ["Post"]
-    commands: ["5:2 [alert]", "5:5 [webhook]", "50:0 kick %player% &bCheats detection. &8[&bPost&8]"]
-  Crash:
-    remove-violations-after: 200
-    checks: ["Crash", "BadPacketsB"]
-    commands: ["10:5 [alert]", "10:10 [webhook]", "60:0 kick %player% &cCheats detection. &8[&cCrashPackets&8]"]
-  BadPackets:
-    remove-violations-after: 200
-    checks: ["BadPackets", "!BadPacketsB"]
-    commands: ["10:5 [alert]", "10:50 [webhook]", "100:0 kick %player% &bCheats detection. &8[&bBadPackets&8]"]
-  Reach:
-    remove-violations-after: 300
-    checks: ["Reach"]
-    commands: ["2:3 [alert]", "2:5 [webhook]", "70:0 kick %player% &cCheats detection. &8[&cReach&8]"]
-  Combat:
-    remove-violations-after: 500
-    checks: ["Killaura", "Aim"]
-    commands: ["2:1 [alert]", "2:2 [webhook]", "10:0 kick %player% &cCheats detection. &8[&cKillaura/Aim&8]"]
-  Hitboxes:
-    remove-violations-after: 300
-    checks: ["Hitbox"]
-    commands: ["4:2 [alert]", "4:4 [webhook]", "30:0 kick %player% &cCheats detection. &8[&cHitbox&8]"]
-  NoSlow:
-    remove-violations-after: 300
-    checks: ["NoSlow"]
-    commands: ["2:4 [alert]", "2:6 [webhook]", "40:0 kick %player% &6Cheats detection. &8[&6NoSlow&8]"]
-  Misc:
-    remove-violations-after: 300
-    checks: ["AirPlace", "FarPlace", "RotationPlace", "Scaffold", "GhostHand", "FastPlace", "Nuker"]
-    commands: ["10:5 [alert]", "10:10 [webhook]", "100:0 kick %player% &bCheats detection. &8[&bWorld&8]"]
-  Timer:
-    remove-violations-after: 500
-    checks: ["Timer"]
-    commands: ["10:5 [alert]", "10:10 [webhook]", "50:0 kick %player% &6Cheats detection. &8[&6Timer&8]"]
-  NoFall:
-    remove-violations-after: 300
-    checks: ["NoFall"]
-    commands: ["15:5 [alert]", "15:5 [webhook]", "150:0 kick %player% &6Cheats detection. &8[&6NoFall&8]"]
-  GroundSpoof:
-    remove-violations-after: 300
-    checks: ["GroundSpoof"]
-    commands: ["10:5 [alert]", "10:5 [webhook]", "150:0 kick %player% &6Cheats detection. &8[&6GroundSpoof&8]"]
-  FastBreak:
-    remove-violations-after: 300
-    checks: ["FastBreak"]
-    commands: ["10:5 [alert]", "10:5 [webhook]", "30:0 kick %player% &6Cheats detection. &8[&6FastBreak&8]"]
-  Autoclicker:
-    remove-violations-after: 80
-    checks: ["AutoClicker"]
-    commands: ["20:5 [alert]", "20:10 [webhook]"]
+  Simulation: {remove-violations-after: 140, checks: ["Predictive","Flight","Speed","Motion","Step","Phase","Strafe"], commands: ["100:10 [alert]","50:10 [webhook]","400:0 kick %player% &bCheats detection. &8[&bSimulation&8]"]}
+  Knockback: {remove-violations-after: 500, checks: ["Velocity"], commands: ["5:3 [alert]","5:3 [webhook]","50:0 kick %player% &bCheats detection. &8[&bVelocity&8]"]}
+  Crash: {remove-violations-after: 200, checks: ["Crasher","BadPackets","Invalid"], commands: ["10:5 [alert]","10:10 [webhook]","60:0 kick %player% &cCheats detection. &8[&cCrash&8]"]}
+  Reach: {remove-violations-after: 300, checks: ["Reach"], commands: ["2:3 [alert]","2:5 [webhook]","70:0 kick %player% &cCheats detection. &8[&cReach&8]"]}
+  Combat: {remove-violations-after: 500, checks: ["Killaura","Aim","AimJerk","AutoClicker","AutoClickerStats"], commands: ["2:1 [alert]","2:2 [webhook]","10:0 kick %player% &cCheats detection. &8[&cCombat&8]"]}
+  Hitboxes: {remove-violations-after: 300, checks: ["Hitbox"], commands: ["4:2 [alert]","4:4 [webhook]","30:0 kick %player% &cCheats detection. &8[&cHitbox&8]"]}
+  NoSlow: {remove-violations-after: 300, checks: ["NoSlow"], commands: ["2:4 [alert]","2:6 [webhook]","40:0 kick %player% &6Cheats detection. &8[&6NoSlow&8]"]}
+  Misc: {remove-violations-after: 300, checks: ["AirPlace","Scaffold","Tower","GhostHand","FastPlace","Nuker","Baritone"], commands: ["10:5 [alert]","10:10 [webhook]","100:0 kick %player% &bCheats detection. &8[&bWorld&8]"]}
+  Timer: {remove-violations-after: 500, checks: ["Timer"], commands: ["10:5 [alert]","10:10 [webhook]","50:0 kick %player% &6Cheats detection. &8[&6Timer&8]"]}
+  NoFall: {remove-violations-after: 300, checks: ["NoFall"], commands: ["15:5 [alert]","15:5 [webhook]","150:0 kick %player% &6Cheats detection. &8[&6NoFall&8]"]}
+  GroundSpoof: {remove-violations-after: 300, checks: ["GroundSpoof"], commands: ["10:5 [alert]","10:5 [webhook]","150:0 kick %player% &6Cheats detection. &8[&6GroundSpoof&8]"]}
+  FastBreak: {remove-violations-after: 300, checks: ["FastBreak"], commands: ["10:5 [alert]","10:5 [webhook]","30:0 kick %player% &6Cheats detection. &8[&6FastBreak&8]"]}
+  Composite: {remove-violations-after: 120, checks: ["Composite"], commands: ["1:0 [alert]","1:0 [webhook]","3:0 kick %player% &cCheats detection. &8[&cComposite&8]"]}

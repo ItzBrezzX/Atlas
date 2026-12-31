@@ -1,52 +1,51 @@
-prefix: "&8[<#ff1a1a><bold>A</bold><#ff3838><bold>T</bold><#ff5050><bold>L</bold><#ff6666><bold>A</bold><#ff5050><bold>S</bold>&8]"
-alert-format: "%prefix% <#9a9a9a>» <#e8e8e8>%player% <#9a9a9a>gagal <#ff8c42>%check_name% &8[<#ff8c42>%vl%vl&8] &8[<#ff8c42>%verbose%&8]"
-verbose-format: "%prefix% <#9a9a9a>» <#e8e8e8>%player% <#ff8c42>%check_name% <#9a9a9a>vl:<#ff8c42>%vl% <#9a9a9a>%verbose%"
-alert-hover:
-  - "<#4ec5e8>%player%"
-  - "<#9a9a9a>Check: <#e8e8e8>%check_name% (%description%)"
-  - "<#9a9a9a>VL: <#e8e8e8>%vl%/%max-vl%  Ping: <#e8e8e8>%ping%ms  TPS: <#e8e8e8>%tps%"
-  - "<#9a9a9a>Klien: <#e8e8e8>%version% [%brand%]"
-  - "<#3ddc84>Klik untuk teleport"
-alerts-on: "%prefix% <#e8e8e8>Alert <#3ddc84>aktif<#e8e8e8>."
-alerts-off: "%prefix% <#e8e8e8>Alert <#e63946>nonaktif<#e8e8e8>."
-verbose-on: "%prefix% <#e8e8e8>Verbose <#3ddc84>aktif<#e8e8e8>."
-verbose-off: "%prefix% <#e8e8e8>Verbose <#e63946>nonaktif<#e8e8e8>."
-no-permission: "%prefix% <#e63946>Kamu tidak punya izin."
-player-not-found: "%prefix% <#e63946>Player offline atau exempt."
-console-target: "%prefix% <#e63946>Console harus menyebut target."
-reload-done: "%prefix% <#e8e8e8>Konfigurasi dimuat ulang."
-unknown-command: "%prefix% <#e63946>Perintah tidak dikenal. Pakai /atlas help."
-unknown-check: "%prefix% <#e63946>Check tidak dikenal."
-check-disabled: "%prefix% <#e8e8e8>Check <#4ec5e8>%check% <#e8e8e8>di-toggle."
-reset-done: "%prefix% <#e8e8e8>Violations <#4ec5e8>%player% <#e8e8e8>direset."
-frozen: "%prefix% <#e8e8e8>Membekukan <#4ec5e8>%player%<#e8e8e8>."
-unfrozen: "%prefix% <#e8e8e8>Mencairkan <#4ec5e8>%player%<#e8e8e8>."
-freeze-notice: "%prefix% <#e63946>Kamu dibekukan staff. Jangan logout."
-testalert-sent: "%prefix% <#e8e8e8>Test alert terkirim."
-cps: "%prefix% <#4ec5e8>%player% <#9a9a9a>CPS: <#e8e8e8>%cps%"
-violations-line: "<#9a9a9a>» <#e8e8e8>%check% <#9a9a9a>vl: <#ff8c42>%vl%"
-no-logs: "%prefix% <#e63946>Tidak ada log untuk %player%."
-kick-message: "<#e63946>Terputus oleh Atlas: packet tidak valid."
-brand-format: "&8[<#3ddc84>+&8] <#e8e8e8>%player%&8: <#3ddc84>%brand%"
-brand-kick: "<#e63946>Klien ini tidak diizinkan: %brand%"
-punishment-broadcast: "%prefix% <#e8e8e8>%player% <#9a9a9a>dihukum karena <#ff8c42>%check%<#9a9a9a>."
+prefix: '<gradient:#ff1a1a:#aa0000><bold>ATLAS</bold></gradient>'
+alert-format: '%prefix% <gray>»</gray> <white>%player%</white> <gray>gagal</gray> <gold>%check_name%</gold> <dark_gray>[<gold>%vl%vl</gold>]</dark_gray>'
+verbose-format: '%prefix% %player% %check_name% vl:%vl% %verbose%'
+alerts-on: 'Alert <green>aktif</green>.'
+alerts-off: 'Alert <red>nonaktif</red>.'
+verbose-on: 'Verbose <green>aktif</green>.'
+verbose-off: 'Verbose <red>nonaktif</red>.'
+no-permission: 'Tidak punya izin.'
+player-not-found: 'Player offline/exempt.'
+console-target: 'Console harus sebut target.'
+reload-done: 'Konfigurasi dimuat ulang.'
+unknown-command: 'Perintah tidak dikenal.'
+unknown-check: 'Check tidak dikenal.'
+check-disabled: 'Check di-toggle.'
+reset-done: 'Violations direset.'
+frozen: 'Membekukan %player%.'
+unfrozen: 'Mencairkan %player%.'
+freeze-notice: 'Kamu dibekukan staff.'
+testalert-sent: 'Test alert terkirim.'
+cps: '%player% CPS: %cps%'
+violations-line: '» %check% vl: %vl%'
+no-logs: 'Tidak ada log %player%.'
+kick-message: 'Terputus oleh Atlas: packet invalid.'
+brand-format: '<green>+</green> %player%: <green>%brand%</green>'
+brand-kick: 'Klien tidak diizinkan: %brand%'
+punishment-broadcast: '%player% dihukum karena %check%.'
 help:
-  - "<#ff1a1a><bold>ATLAS <#9a9a9a>oleh KingBrezz"
-  - "<#4ec5e8>/atlas alerts <#9a9a9a>- toggle alert"
-  - "<#4ec5e8>/atlas verbose <#9a9a9a>- stream flag mentah"
-  - "<#4ec5e8>/atlas profile|violations|cps|connection <player>"
-  - "<#4ec5e8>/atlas logs <player> [page] <#9a9a9a>- riwayat"
-  - "<#4ec5e8>/atlas top <#9a9a9a>- papan peringkat"
-  - "<#4ec5e8>/atlas freeze|knockback|rotate|shuffle|ban <player>"
-  - "<#4ec5e8>/atlas checks|disablecheck|reset|reload|testalert"
+  - '<gradient:#ff1a1a:#aa0000><bold>ATLAS</bold></gradient> <gray>by KingBrezz</gray>'
+  - '<aqua>/atlas alerts|verbose</aqua>'
+  - '<aqua>/atlas profile|violations|cps|connection <p></aqua>'
+  - '<aqua>/atlas logs <p> [page] | top</aqua>'
+  - '<aqua>/atlas freeze|knockback|rotate|shuffle|ban <p></aqua>'
+  - '<aqua>/atlas checks|enablecheck|disablecheck|reset|reload|testalert</aqua>'
+  - '<aqua>/atlas jday|codex|spectate|debug</aqua>'
 profile:
-  - "<#4ec5e8>Profil %player%"
-  - "<#9a9a9a>Ping: <#e8e8e8>%ping%ms"
-  - "<#9a9a9a>Versi: <#e8e8e8>%version% [%brand%]"
-  - "<#9a9a9a>CPS: <#e8e8e8>%cps%  Sensitivitas: <#e8e8e8>%sensitivity%"
-  - "<#9a9a9a>Total VL: <#ff8c42>%total%"
+  - '<aqua>%player%</aqua> profile'
+  - '<gray>Ping:</gray> %ping%ms'
+  - '<gray>Version:</gray> %version% [%brand%]'
+  - '<gray>CPS:</gray> %cps% <gray>Sens:</gray> %sensitivity%'
+  - '<gray>Total VL:</gray> <gold>%total%</gold>'
 connection:
-  - "<#4ec5e8>Koneksi %player%"
-  - "<#9a9a9a>Ping: <#e8e8e8>%ping%ms"
-  - "<#9a9a9a>Versi: <#e8e8e8>%version% [%brand%]"
-  - "<#9a9a9a>Packet terakhir: <#e8e8e8>%last-packet%ms lalu"
+  - '<aqua>%player%</aqua> connection'
+  - '<gray>Ping:</gray> %ping%ms'
+  - '<gray>Version:</gray> %version% [%brand%]'
+  - '<gray>Last packet:</gray> %last-packet%ms ago'
+alert-hover:
+  - '<aqua>%player%</aqua>'
+  - '<gray>Check:</gray> %check_name% (%description%)'
+  - '<gray>VL:</gray> %vl%/%max-vl% <gray>Ping:</gray> %ping%ms <gray>TPS:</gray> %tps%'
+  - '<gray>Client:</gray> %version% [%brand%]'
+  - '<green>Click to teleport</green>'

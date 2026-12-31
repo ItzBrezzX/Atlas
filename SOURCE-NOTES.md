@@ -1,8 +1,5 @@
 # Source assembly notes
 
-- Java/resource files were extracted from the supplied `text.txt` code blocks.
-- The `CheckConfig` parameter type was corrected from the undefined `Section` to Bukkit's `ConfigurationSection`.
-- The source includes complete English and Indonesian message files. Spanish, German, French, Portuguese, Russian, Chinese, Japanese and Turkish files are English fallbacks pending full translation.
-- `pom.xml` targets Java 17 and Paper API 1.20.4.
-- GitHub Actions runs `mvn clean verify` and publishes the shaded JAR as an artifact only when the build succeeds.
-- Build/runtime compatibility has not been verified in this assembly environment.
+This repository was assembled from the supplied Atlas 1.2.0 source document. The full replacement patches at the end of that document were applied to MovementListener, CombatListener, ExploitListener, AtlasCommand, TickEngine, PlayerData, Intervention, Atlas registration and NettyInjector.
+
+The source document itself marked the code as not compiled at the time it was written. Do not treat compatibility or detection claims as runtime-verified until CI and real server testing pass.

@@ -1,52 +1,51 @@
-prefix: "&8[<#ff1a1a><bold>A</bold><#ff3838><bold>T</bold><#ff5050><bold>L</bold><#ff6666><bold>A</bold><#ff5050><bold>S</bold>&8]"
-alert-format: "%prefix% <#9a9a9a>» <#e8e8e8>%player% <#9a9a9a>failed <#ff8c42>%check_name% &8[<#ff8c42>%vl%vl&8] &8[<#ff8c42>%verbose%&8]"
-verbose-format: "%prefix% <#9a9a9a>» <#e8e8e8>%player% <#ff8c42>%check_name% <#9a9a9a>vl:<#ff8c42>%vl% <#9a9a9a>%verbose%"
-alert-hover:
-  - "<#4ec5e8>%player%"
-  - "<#9a9a9a>Check: <#e8e8e8>%check_name% (%description%)"
-  - "<#9a9a9a>VL: <#e8e8e8>%vl%/%max-vl%  Ping: <#e8e8e8>%ping%ms  TPS: <#e8e8e8>%tps%"
-  - "<#9a9a9a>Client: <#e8e8e8>%version% [%brand%]"
-  - "<#3ddc84>Click to teleport"
-alerts-on: "%prefix% <#e8e8e8>Alerts <#3ddc84>enabled<#e8e8e8>."
-alerts-off: "%prefix% <#e8e8e8>Alerts <#e63946>disabled<#e8e8e8>."
-verbose-on: "%prefix% <#e8e8e8>Verbose <#3ddc84>enabled<#e8e8e8>."
-verbose-off: "%prefix% <#e8e8e8>Verbose <#e63946>disabled<#e8e8e8>."
-no-permission: "%prefix% <#e63946>You don't have permission."
-player-not-found: "%prefix% <#e63946>Player is offline or exempt."
-console-target: "%prefix% <#e63946>Console must specify a target."
-reload-done: "%prefix% <#e8e8e8>Configuration reloaded."
-unknown-command: "%prefix% <#e63946>Unknown command. Use /atlas help."
-unknown-check: "%prefix% <#e63946>Unknown check."
-check-disabled: "%prefix% <#e8e8e8>Check <#4ec5e8>%check% <#e8e8e8>toggled."
-reset-done: "%prefix% <#e8e8e8>Violations reset for <#4ec5e8>%player%<#e8e8e8>."
-frozen: "%prefix% <#e8e8e8>Froze <#4ec5e8>%player%<#e8e8e8>."
-unfrozen: "%prefix% <#e8e8e8>Unfroze <#4ec5e8>%player%<#e8e8e8>."
-freeze-notice: "%prefix% <#e63946>You have been frozen by staff. Do not log out."
-testalert-sent: "%prefix% <#e8e8e8>Test alert dispatched."
-cps: "%prefix% <#4ec5e8>%player% <#9a9a9a>CPS: <#e8e8e8>%cps%"
-violations-line: "<#9a9a9a>» <#e8e8e8>%check% <#9a9a9a>vl: <#ff8c42>%vl%"
-no-logs: "%prefix% <#e63946>No logs for %player%."
-kick-message: "<#e63946>Disconnected by Atlas: invalid packets."
-brand-format: "&8[<#3ddc84>+&8] <#e8e8e8>%player%&8: <#3ddc84>%brand%"
-brand-kick: "<#e63946>This client is not permitted: %brand%"
-punishment-broadcast: "%prefix% <#e8e8e8>%player% <#9a9a9a>was punished for <#ff8c42>%check%<#9a9a9a>."
+prefix: '<gradient:#ff1a1a:#aa0000><bold>ATLAS</bold></gradient>'
+alert-format: '%prefix% <gray>»</gray> <white>%player%</white> <gray>failed</gray> <gold>%check_name%</gold> <dark_gray>[<gold>%vl%vl</gold>]</dark_gray> <dark_gray>[<gold>%verbose%</gold>]</dark_gray>'
+verbose-format: '%prefix% %player% %check_name% vl:%vl% %verbose%'
+alerts-on: 'Alerts <green>enabled</green>.'
+alerts-off: 'Alerts <red>disabled</red>.'
+verbose-on: 'Verbose <green>enabled</green>.'
+verbose-off: 'Verbose <red>disabled</red>.'
+no-permission: 'No permission.'
+player-not-found: 'Player offline or exempt.'
+console-target: 'Console must specify target.'
+reload-done: 'Configuration reloaded.'
+unknown-command: 'Unknown command.'
+unknown-check: 'Unknown check.'
+check-disabled: 'Check toggled.'
+reset-done: 'Violations reset.'
+frozen: 'Froze %player%.'
+unfrozen: 'Unfroze %player%.'
+freeze-notice: 'You have been frozen by staff.'
+testalert-sent: 'Test alert sent.'
+cps: '%player% CPS: %cps%'
+violations-line: '» %check% vl: %vl%'
+no-logs: 'No logs for %player%.'
+kick-message: 'Disconnected by Atlas: invalid packets.'
+brand-format: '<green>+</green> %player%: <green>%brand%</green>'
+brand-kick: 'Client not permitted: %brand%'
+punishment-broadcast: '%player% punished for %check%.'
 help:
-  - "<#ff1a1a><bold>ATLAS <#9a9a9a>by KingBrezz"
-  - "<#4ec5e8>/atlas alerts <#9a9a9a>- toggle alerts"
-  - "<#4ec5e8>/atlas verbose <#9a9a9a>- raw flag stream"
-  - "<#4ec5e8>/atlas profile|violations|cps|connection <player>"
-  - "<#4ec5e8>/atlas logs <player> [page] <#9a9a9a>- history"
-  - "<#4ec5e8>/atlas top <#9a9a9a>- leaderboard"
-  - "<#4ec5e8>/atlas freeze|knockback|rotate|shuffle|ban <player>"
-  - "<#4ec5e8>/atlas checks|disablecheck|reset|reload|testalert"
+  - '<gradient:#ff1a1a:#aa0000><bold>ATLAS</bold></gradient> <gray>by KingBrezz</gray>'
+  - '<aqua>/atlas alerts|verbose</aqua>'
+  - '<aqua>/atlas profile|violations|cps|connection <p></aqua>'
+  - '<aqua>/atlas logs <p> [page] | top</aqua>'
+  - '<aqua>/atlas freeze|knockback|rotate|shuffle|ban <p></aqua>'
+  - '<aqua>/atlas checks|enablecheck|disablecheck|reset|reload|testalert</aqua>'
+  - '<aqua>/atlas jday|codex|spectate|debug</aqua>'
 profile:
-  - "<#4ec5e8>%player%<#e8e8e8>'s profile"
-  - "<#9a9a9a>Ping: <#e8e8e8>%ping%ms  TPS-safe"
-  - "<#9a9a9a>Version: <#e8e8e8>%version% [%brand%]"
-  - "<#9a9a9a>CPS: <#e8e8e8>%cps%  Sensitivity: <#e8e8e8>%sensitivity%"
-  - "<#9a9a9a>Total VL: <#ff8c42>%total%"
+  - '<aqua>%player%</aqua> profile'
+  - '<gray>Ping:</gray> %ping%ms'
+  - '<gray>Version:</gray> %version% [%brand%]'
+  - '<gray>CPS:</gray> %cps% <gray>Sens:</gray> %sensitivity%'
+  - '<gray>Total VL:</gray> <gold>%total%</gold>'
 connection:
-  - "<#4ec5e8>%player% <#e8e8e8>connection"
-  - "<#9a9a9a>Ping: <#e8e8e8>%ping%ms"
-  - "<#9a9a9a>Version: <#e8e8e8>%version% [%brand%]"
-  - "<#9a9a9a>Last packet: <#e8e8e8>%last-packet%ms ago"
+  - '<aqua>%player%</aqua> connection'
+  - '<gray>Ping:</gray> %ping%ms'
+  - '<gray>Version:</gray> %version% [%brand%]'
+  - '<gray>Last packet:</gray> %last-packet%ms ago'
+alert-hover:
+  - '<aqua>%player%</aqua>'
+  - '<gray>Check:</gray> %check_name% (%description%)'
+  - '<gray>VL:</gray> %vl%/%max-vl% <gray>Ping:</gray> %ping%ms <gray>TPS:</gray> %tps%'
+  - '<gray>Client:</gray> %version% [%brand%]'
+  - '<green>Click to teleport</green>'
