@@ -8,7 +8,6 @@ import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import net.md_5.bungee.api.chat.hover.content.Text;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -38,7 +37,7 @@ public final class AlertManager {
         List<String> hover = plugin.lang.list("alert-hover", Bukkit.getPlayer(d.uuid), ph);
         BaseComponent[] comp = TextComponent.fromLegacyText(line);
         HoverEvent he = new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                new Text(String.join("\n", hover)));
+                new net.md_5.bungee.api.chat.hover.content.Text(String.join("\n", hover)));
         ClickEvent ce = new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/tp " + d.name);
         for (BaseComponent b : comp) { b.setHoverEvent(he); b.setClickEvent(ce); }
         for (Player o : Bukkit.getOnlinePlayers()) {
