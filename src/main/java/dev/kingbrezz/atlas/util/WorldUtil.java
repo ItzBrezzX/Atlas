@@ -17,7 +17,7 @@ public final class WorldUtil {
             for (int bz = (int) Math.floor(z - 0.3); bz <= (int) Math.floor(z + 0.3); bz++)
                 for (int by = (int) Math.floor(y - 0.06); by <= (int) Math.floor(y); by++) {
                     Block b = w.getBlockAt(bx, by, bz);
-                    if (b.getType().isPassable()) continue;
+                    if (b.isPassable()) continue;
                     if (b.getBoundingBox().overlaps(feet)) return true;
                 }
         return false;
