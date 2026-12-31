@@ -60,7 +60,7 @@ public final class WorldChecks {
             if (air != null && air.canFlag(d)) {
                 int solid = 0;
                 int[][] off = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};
-                for (int[] o : off) if (!w.getBlockAt(bx + o[0], by + o[1], bz + o[2]).getType().isPassable()) solid++;
+                for (int[] o : off) if (!w.getBlockAt(bx + o[0], by + o[1], bz + o[2]).isPassable()) solid++;
                 if (solid == 0 && air.buffer(d, 1)) air.flag(d, "no supporting block");
             }
             Check scaf = plugin.checks.byName("Scaffold");
