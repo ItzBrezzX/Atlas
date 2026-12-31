@@ -117,7 +117,7 @@ public final class TickEngine {
             Check far=c("AirPlace");if(far!=null&&dist>4.5+d.ping/50.0*0.05)far.flag(d,String.format("dist=%.2f",dist));
             Check rot=c("Scaffold");if(rot!=null){double[] dir=look(pl[4],pl[5]);double tx=cx-eye.getX(),ty=cy-eye.getY(),tz=cz-eye.getZ();double len=Math.sqrt(tx*tx+ty*ty+tz*tz);
                 if(len>0.1){double dot=(dir[0]*tx+dir[1]*ty+dir[2]*tz)/len;double ang=Math.toDegrees(Math.acos(Util.clamp(dot,-1,1)));if(ang>70&&rot.buffer(d,1))rot.flag(d,String.format("ang=%.1f",ang));}}
-            Check air=c("AirPlace");if(air!=null){int solid=0;int[][] off={{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};for(int[] o:off)if(!w.getBlockAt(bx+o[0],by+o[1],bz+o[2]).getType().isPassable())solid++;if(solid==0&&air.buffer(d,1))air.flag(d,"no support");}
+            Check air=c("AirPlace");if(air!=null){int solid=0;int[][] off={{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}};for(int[] o:off)if(!w.getBlockAt(bx+o[0],by+o[1],bz+o[2]).isPassable())solid++;if(solid==0&&air.buffer(d,1))air.flag(d,"no support");}
             Check scaf=c("Scaffold");if(scaf!=null){Location feet=p.getLocation();if(by==(int)Math.floor(feet.getY())-1&&Math.abs(bx-feet.getX())<1.5&&Math.abs(bz-feet.getZ())<1.5){if(pl[5]>-50&&scaf.buffer(d,1))scaf.flag(d,"pitch");if(now-d.vertWindow>1000){d.vertWindow=now;d.vertPlaces=0;}if(++d.vertPlaces>4&&scaf.buffer(d,1))scaf.flag(d,"tower");}}
         }
         double[] dg;
@@ -132,11 +132,11 @@ public final class TickEngine {
     }
     public static boolean ground(World w,double x,double y,double z){
         BoundingBox feet=new BoundingBox(x-0.3,y-0.06,z-0.3,x+0.3,y,z+0.3);
-        for(int bx=(int)Math.floor(x-0.3);bx<=(int)Math.floor(x+0.3);bx++)for(int bz=(int)Math.floor(z-0.3);bz<=(int)Math.floor(z+0.3);bz++)for(int by=(int)Math.floor(y-0.06);by<=(int)Math.floor(y);by++){Block b=w.getBlockAt(bx,by,bz);if(b.getType().isPassable())continue;if(b.getBoundingBox().overlaps(feet))return true;}
+        for(int bx=(int)Math.floor(x-0.3);bx<=(int)Math.floor(x+0.3);bx++)for(int bz=(int)Math.floor(z-0.3);bz<=(int)Math.floor(z+0.3);bz++)for(int by=(int)Math.floor(y-0.06);by<=(int)Math.floor(y);by++){Block b=w.getBlockAt(bx,by,bz);if(b.isPassable())continue;if(b.getBoundingBox().overlaps(feet))return true;}
         return false;
     }
     public static boolean collides(World w,BoundingBox box){
-        for(int bx=(int)Math.floor(box.getMinX());bx<=(int)Math.floor(box.getMaxX());bx++)for(int by=(int)Math.floor(box.getMinY());by<=(int)Math.floor(box.getMaxY());by++)for(int bz=(int)Math.floor(box.getMinZ());bz<=(int)Math.floor(box.getMaxZ());bz++){Block b=w.getBlockAt(bx,by,bz);if(b.getType().isPassable())continue;if(b.getBoundingBox().overlaps(box))return true;}
+        for(int bx=(int)Math.floor(box.getMinX());bx<=(int)Math.floor(box.getMaxX());bx++)for(int by=(int)Math.floor(box.getMinY());by<=(int)Math.floor(box.getMaxY());by++)for(int bz=(int)Math.floor(box.getMinZ());bz<=(int)Math.floor(box.getMaxZ());bz++){Block b=w.getBlockAt(bx,by,bz);if(b.isPassable())continue;if(b.getBoundingBox().overlaps(box))return true;}
         return false;
     }
     public static boolean liquid(World w,double x,double y,double z){return w.getBlockAt((int)Math.floor(x),(int)Math.floor(y),(int)Math.floor(z)).isLiquid();}

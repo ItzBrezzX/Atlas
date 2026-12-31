@@ -87,7 +87,7 @@ public final class Atlas extends JavaPlugin {
         tick.start();
         if(config.main().getBoolean("settings.bstats",true)){
             org.bstats.bukkit.Metrics metrics=new org.bstats.bukkit.Metrics(this,24000);
-            metrics.addCustomChart(new org.bstats.charts.SimplePie("platform",()->scheduler.isFolia()?"folia":Bukkit.getName()));
+            metrics.addCustomChart(new org.bstats.charts.SimplePie("platform",()->scheduler.folia()?"folia":Bukkit.getName()));
         }
         getLogger().info("Atlas v"+getDescription().getVersion()+" — "+registry.count()+" checks, "+lang.count()+" langs, platform="+dev.kingbrezz.atlas.util.Util.ServerPlatform.name());
     }
