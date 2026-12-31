@@ -22,6 +22,8 @@ public final class PlayerData {
     // movement (tick-thread owned except lastFlying which is volatile for packet-thread reach)
     public final ConcurrentLinkedQueue<double[]> moveQueue = new ConcurrentLinkedQueue<>(); // x,y,z,yaw,pitch,onGround(0/1),timeMs,hasPos,hasRot
     public volatile double[] lastFlying; // x,y,z,yaw,pitch,timeMs
+    public volatile double[] lastProcessed; // x,y,z,timeMs
+    public double prevExpectedDy;
     public double prevDy, fallDistance;
     public Location safe;
     public int ticksExisted;
