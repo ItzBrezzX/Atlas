@@ -24,6 +24,6 @@ public final class ProxyBridge implements PluginMessageListener {
     @Override public void onPluginMessageReceived(String ch,Player p,byte[] msg){
         if(!ch.equals("atlas:alerts")||!plugin.config.main().getBoolean("alerts.proxy.receive",false))return;
         String s=new String(msg,StandardCharsets.UTF_8);
-        for(Player o:Bukkit.getOnlinePlayers())if(o.hasPermission("atlas.alerts"))o.sendMessage(dev.kingbrezz.atlas.lang.LanguageManager.legacy(s));
+        for(Player o:Bukkit.getOnlinePlayers())if(o.hasPermission("atlas.alerts"))o.sendMessage(plugin.lang.legacy(s));
     }
 }
