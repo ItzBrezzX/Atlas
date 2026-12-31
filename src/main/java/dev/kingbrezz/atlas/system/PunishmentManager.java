@@ -38,7 +38,7 @@ public final class PunishmentManager {
                 case "[webhook]"->plugin.discord.punishment(check,d,verbose);
                 case "[proxy]"->plugin.proxy.send(check,d,verbose);
                 default->{plugin.scheduler.sync(()->Bukkit.dispatchCommand(Bukkit.getConsoleSender(),res));plugin.log.punishment(check,d,res);
-                    if(broadcast)plugin.alerts.staff(LanguageManager.place(plugin.lang.get("punishment-broadcast",null),ph));}
+                    if(broadcast)plugin.alerts.staff(dev.kingbrezz.atlas.lang.LanguageManager.place(plugin.lang.get("punishment-broadcast",null),ph));}
             }
         };
         if(delay>0)plugin.scheduler.async(()->{try{Thread.sleep(delay);}catch(InterruptedException ignored){Thread.currentThread().interrupt();}dispatch.run();});else dispatch.run();
