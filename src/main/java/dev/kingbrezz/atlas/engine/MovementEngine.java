@@ -1,7 +1,7 @@
 package dev.kingbrezz.atlas.engine;
 
 import dev.kingbrezz.atlas.util.Util;
-import org.joml.AABBd;
+import org.joml.primitives.AABBd;
 import org.joml.Vector3d;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
