@@ -1,0 +1,11 @@
+settings: {server-name: Atlas, toggle-alerts-on-join: true, join-check-wait-ticks: 60, min-ticks-existed: 5, max-velocity-ticks: 60, flight-cooldown: 80, punishment-delay: 0, enable-api: false, bstats: true, dont-setback-lower-positions: false}
+alerts: {print-to-console: true, proxy: {send: false, receive: false}}
+verbose: {print-to-console: false}
+client-brand: {enabled: true, ignored-clients: ["^vanilla$","^lunarclient.*","^labymod$"], blocked-clients: []}
+connection: {max-transaction-time: 60, packet-spam-threshold: 300}
+simulation: {setback-decay-multiplier: 0.999}
+timer: {drift: 120}
+reach: {threshold: 0.03, block-impossible-hits: true}
+autoclicker: {max-cps: 16}
+history: {enabled: true, entries-per-page: 15, database: {type: H2, host: localhost, port: 3306, database: atlas, username: root, password: ""}}
+commands: {ban: {commands: ["tempban %player% Unfair Advantage 5d -s"]}}

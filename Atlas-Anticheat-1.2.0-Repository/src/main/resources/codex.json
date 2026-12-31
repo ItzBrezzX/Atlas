@@ -1,0 +1,329 @@
+{
+  "version": "1.2.0",
+  "checks": {
+    "Flight": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Flight",
+      "config": "checks.movement.flight"
+    },
+    "Speed": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Speed",
+      "config": "checks.movement.speed"
+    },
+    "Motion": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Motion",
+      "config": "checks.movement.motion"
+    },
+    "NoFall": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "NoFall",
+      "config": "checks.movement.nofall"
+    },
+    "Timer": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Timer",
+      "config": "checks.movement.timer"
+    },
+    "Step": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Step",
+      "config": "checks.movement.step"
+    },
+    "Jesus": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Jesus",
+      "config": "checks.movement.jesus"
+    },
+    "NoSlow": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "NoSlow",
+      "config": "checks.movement.noslow"
+    },
+    "Strafe": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Strafe",
+      "config": "checks.movement.strafe"
+    },
+    "Sprint": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Sprint",
+      "config": "checks.movement.sprint"
+    },
+    "VClip": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "VClip",
+      "config": "checks.movement.vclip"
+    },
+    "FastClimb": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "FastClimb",
+      "config": "checks.movement.fastclimb"
+    },
+    "WallClimb": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "WallClimb",
+      "config": "checks.movement.wallclimb"
+    },
+    "Elytra": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Elytra",
+      "config": "checks.movement.elytra"
+    },
+    "BoatFly": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "BoatFly",
+      "config": "checks.movement.boatfly"
+    },
+    "EntityFlight": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "EntityFlight",
+      "config": "checks.movement.entityflight"
+    },
+    "EntitySpeed": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "EntitySpeed",
+      "config": "checks.movement.entityspeed"
+    },
+    "AntiLevitation": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "AntiLevitation",
+      "config": "checks.movement.antilevitation"
+    },
+    "NoSaddle": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "NoSaddle",
+      "config": "checks.movement.nosaddle"
+    },
+    "Jump": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Jump",
+      "config": "checks.movement.jump"
+    },
+    "GroundSpoof": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "GroundSpoof",
+      "config": "checks.movement.groundspoof"
+    },
+    "Velocity": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Velocity",
+      "config": "checks.movement.velocity"
+    },
+    "Phase": {
+      "category": "movement",
+      "math": "heuristic + buffer/decay",
+      "detects": "Phase",
+      "config": "checks.movement.phase"
+    },
+    "Predictive": {
+      "category": "movement",
+      "math": "2-tick physics envelope + advantage accumulator",
+      "detects": "Predictive",
+      "config": "checks.movement.predictive"
+    },
+    "Reach": {
+      "category": "combat",
+      "math": "lag-comp AABB interpolation",
+      "detects": "Reach",
+      "config": "checks.combat.reach"
+    },
+    "Killaura": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Killaura",
+      "config": "checks.combat.killaura"
+    },
+    "Aim": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Aim",
+      "config": "checks.combat.aim"
+    },
+    "AutoClicker": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "AutoClicker",
+      "config": "checks.combat.autoclicker"
+    },
+    "Criticals": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Criticals",
+      "config": "checks.combat.criticals"
+    },
+    "FastBow": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "FastBow",
+      "config": "checks.combat.fastbow"
+    },
+    "AutoBlock": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "AutoBlock",
+      "config": "checks.combat.autoblock"
+    },
+    "KeepSprint": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "KeepSprint",
+      "config": "checks.combat.keepsprint"
+    },
+    "Hitbox": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Hitbox",
+      "config": "checks.combat.hitbox"
+    },
+    "Angle": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Angle",
+      "config": "checks.combat.angle"
+    },
+    "Improbable": {
+      "category": "combat",
+      "math": "heuristic + buffer/decay",
+      "detects": "Improbable",
+      "config": "checks.combat.improbable"
+    },
+    "AutoClickerStats": {
+      "category": "combat",
+      "math": "skew/kurtosis/entropy/autocorr",
+      "detects": "AutoClickerStats",
+      "config": "checks.combat.autoclickerstats"
+    },
+    "AimJerk": {
+      "category": "combat",
+      "math": "rotation jerk/smoothing",
+      "detects": "AimJerk",
+      "config": "checks.combat.aimjerk"
+    },
+    "Scaffold": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "Scaffold",
+      "config": "checks.player.scaffold"
+    },
+    "Tower": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "Tower",
+      "config": "checks.player.tower"
+    },
+    "FastPlace": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "FastPlace",
+      "config": "checks.player.fastplace"
+    },
+    "FastBreak": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "FastBreak",
+      "config": "checks.player.fastbreak"
+    },
+    "FastUse": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "FastUse",
+      "config": "checks.player.fastuse"
+    },
+    "GhostHand": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "GhostHand",
+      "config": "checks.player.ghosthand"
+    },
+    "AirPlace": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "AirPlace",
+      "config": "checks.player.airplace"
+    },
+    "Inventory": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "Inventory",
+      "config": "checks.player.inventory"
+    },
+    "BadPackets": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "BadPackets",
+      "config": "checks.player.badpackets"
+    },
+    "Invalid": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "Invalid",
+      "config": "checks.player.invalid"
+    },
+    "Baritone": {
+      "category": "player",
+      "math": "heuristic + buffer/decay",
+      "detects": "Baritone",
+      "config": "checks.player.baritone"
+    },
+    "Composite": {
+      "category": "player",
+      "math": "probability fusion + VL regression",
+      "detects": "Composite",
+      "config": "checks.player.composite"
+    },
+    "Brand": {
+      "category": "exploit",
+      "math": "heuristic + buffer/decay",
+      "detects": "Brand",
+      "config": "checks.exploit.brand"
+    },
+    "BookExploit": {
+      "category": "exploit",
+      "math": "heuristic + buffer/decay",
+      "detects": "BookExploit",
+      "config": "checks.exploit.bookexploit"
+    },
+    "PayloadExploit": {
+      "category": "exploit",
+      "math": "heuristic + buffer/decay",
+      "detects": "PayloadExploit",
+      "config": "checks.exploit.payloadexploit"
+    },
+    "PacketFlood": {
+      "category": "exploit",
+      "math": "heuristic + buffer/decay",
+      "detects": "PacketFlood",
+      "config": "checks.exploit.packetflood"
+    },
+    "Crasher": {
+      "category": "exploit",
+      "math": "heuristic + buffer/decay",
+      "detects": "Crasher",
+      "config": "checks.exploit.crasher"
+    }
+  }
+}
