@@ -3,6 +3,7 @@ package dev.kingbrezz.atlas.packet;
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.player.DiggingAction;
 import com.github.retrooper.packetevents.protocol.world.Location;
 import com.github.retrooper.packetevents.wrapper.play.client.*;
 import dev.kingbrezz.atlas.AtlasPlugin;
@@ -39,7 +40,7 @@ public final class PacketReceiver extends PacketListenerAbstract {
         if (d == null) return;
         long now = System.currentTimeMillis();
         d.lastPacket = now;
-        d.ping = event.getUser().getPing();
+        d.ping = Math.max(0, p.getPing());
         d.clientVersion = event.getUser().getClientVersion().name();
         int count = d.packetsThisSecond.incrementAndGet();
         Check spam = c("Spam");
@@ -97,7 +98,7 @@ public final class PacketReceiver extends PacketListenerAbstract {
         }
         if (event.getPacketType() == PacketType.Play.Client.INTERACT_ENTITY) {
             WrapperPlayClientInteractEntity w = new WrapperPlayClientInteractEntity(event);
-            if (w.getType() == WrapperPlayClientInteractEntity.InteractType.ATTACK) {
+            if (w.getAction() == WrapperPlayClientInteractEntity.InteractAction.ATTACK) {
                 d.lastAttack = now;
                 synchronized (d.attacks) { d.attacks.addLast(now); while (d.attacks.size() > 60) d.attacks.pollFirst(); }
                 d.attackQueue.add(new long[]{w.getEntityId(), now});
@@ -126,9 +127,9 @@ public final class PacketReceiver extends PacketListenerAbstract {
         if (event.getPacketType() == PacketType.Play.Client.PLAYER_DIGGING) {
             WrapperPlayClientPlayerDigging w = new WrapperPlayClientPlayerDigging(event);
             d.lastDig = now;
-            if (w.getStatus() == WrapperPlayClientPlayerDigging.DiggingStatus.RELEASE_USE_ITEM) d.usingItem = false;
+            if (w.getAction() == DiggingAction.RELEASE_USE_ITEM) d.usingItem = false;
             d.digQueue.add(new double[]{w.getBlockPosition().getX(), w.getBlockPosition().getY(),
-                    w.getBlockPosition().getZ(), w.getStatus().ordinal(), now});
+                    w.getBlockPosition().getZ(), w.getAction().ordinal(), now});
             return;
         }
         if (event.getPacketType() == PacketType.Play.Client.PLAYER_BLOCK_PLACEMENT) {
@@ -149,14 +150,12 @@ public final class PacketReceiver extends PacketListenerAbstract {
         }
         if (event.getPacketType() == PacketType.Play.Client.ENTITY_ACTION) {
             WrapperPlayClientEntityAction w = new WrapperPlayClientEntityAction(event);
-            switch (w.getAction()) {
-                case START_SPRINTING -> d.sprinting = true;
-                case STOP_SPRINTING -> d.sprinting = false;
-                case START_SNEAKING -> d.sneaking = true;
-                case STOP_SNEAKING -> d.sneaking = false;
-                case START_FALL_FLYING -> { d.gliding = true; d.exempt("elytra", 60); }
-                default -> {}
-            }
+            String action = w.getAction().name();
+            if (action.equals("START_SPRINTING")) d.sprinting = true;
+            else if (action.equals("STOP_SPRINTING")) d.sprinting = false;
+            else if (action.equals("START_SNEAKING")) d.sneaking = true;
+            else if (action.equals("STOP_SNEAKING")) d.sneaking = false;
+            else if (action.equals("START_FALL_FLYING")) { d.gliding = true; d.exempt("elytra", 60); }
             return;
         }
         if (event.getPacketType() == PacketType.Play.Client.PLAYER_ABILITIES) {
@@ -165,7 +164,7 @@ public final class PacketReceiver extends PacketListenerAbstract {
             if (d.flying) d.exempt("flight", 10);
             return;
         }
-        if (event.getPacketType() == PacketType.Play.Client.SETTINGS) {
+        if (event.getPacketType() == PacketType.Play.Client.CLIENT_SETTINGS) {
             d.locale = new WrapperPlayClientSettings(event).getLocale();
             return;
         }
