@@ -28,7 +28,7 @@ public final class WorldUtil {
             for (int by = (int) Math.floor(box.getMinY()); by <= (int) Math.floor(box.getMaxY()); by++)
                 for (int bz = (int) Math.floor(box.getMinZ()); bz <= (int) Math.floor(box.getMaxZ()); bz++) {
                     Block b = w.getBlockAt(bx, by, bz);
-                    if (b.getType().isPassable()) continue;
+                    if (b.isPassable()) continue;
                     if (b.getBoundingBox().overlaps(box)) return true;
                 }
         return false;
